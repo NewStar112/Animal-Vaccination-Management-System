@@ -4223,7 +4223,7 @@
               </div>
               <div class="af-field" data-field="location">
                 <label class="af-label" for="afLocation">所在地</label>
-                <input class="af-control" id="afLocation" type="text" placeholder="例如：小院 A 区" autocomplete="off">
+                <input class="af-control" id="afLocation" type="text" placeholder="例如：演示小院A区" autocomplete="off">
                 <span class="af-error" id="afLocationError"></span>
               </div>
               <div class="af-field" data-field="locationStatus">
@@ -4992,12 +4992,12 @@
     var base = [
       {id:'m-01',location:'外部接种点A',name:'示例群组01',vaccine:'妙2/五1'},
       {id:'m-02',location:'合作救助点B',name:'示例猫14',vaccine:'妙三多'},
-      {id:'m-03',location:'合作寄养点A',name:'猫咪示例犬05',vaccine:'妙三多'},
+      {id:'m-03',location:'合作寄养点A',name:'示例猫34',vaccine:'妙三多'},
       {id:'m-04',location:'寄养',name:'示例猫19',vaccine:'卫佳五'},
       {id:'m-05',location:'合作寄养点',name:'示例犬17',vaccine:'妙三多'},
       {id:'m-06',location:'小院',name:'示例犬21',vaccine:'英特威4'},
-      {id:'m-07',location:'小院',name:'示例犬214个仔',vaccine:'英特威2/6'},
-      {id:'m-08',location:'小院救助区',name:'示例犬14',vaccine:'卫佳五'},
+      {id:'m-07',location:'小院',name:'示例犬23',vaccine:'英特威2/6'},
+      {id:'m-08',location:'演示救助区区',name:'示例犬14',vaccine:'卫佳五'},
       {id:'m-09',location:'自救',name:'示例犬18',vaccine:'妙三多'}
     ];
     if (month === '2026-11') {
@@ -5355,8 +5355,8 @@
     },extra||{});
   }
   var ANOMALY_ITEMS = [
-    anomalyItem('AX-001','severe','R03','重复接种任务','龙八嘎','SYN-DOG-0019','同日存在两条狂犬疫苗任务 T1 / T3，可能造成重复提醒或重复安排接种。','WF02名单生成前','2026-11-17 09:12:08','SYN-DOG-0019-R1','SYN-DOG-0019-T3',{
-      problem:'系统发现龙八嘎在同一计划日期存在两条狂犬疫苗接种任务（T1 与 T3）。如果两条任务均保持有效，可能造成重复提醒、重复出现在接种名单中，或被误认为需要再次接种。系统没有自动合并或删除任务。',
+    anomalyItem('AX-001','severe','R03','重复接种任务','示例犬22','SYN-DOG-0019','同日存在两条狂犬疫苗任务 T1 / T3，可能造成重复提醒或重复安排接种。','WF02名单生成前','2026-11-17 09:12:08','SYN-DOG-0019-R1','SYN-DOG-0019-T3',{
+      problem:'系统发现示例犬22在同一计划日期存在两条狂犬疫苗接种任务（T1 与 T3）。如果两条任务均保持有效，可能造成重复提醒、重复出现在接种名单中，或被误认为需要再次接种。系统没有自动合并或删除任务。',
       reasons:['同一 animal_id 下存在两条有效狂犬疫苗任务。','两条任务的计划日期相同，疫苗类型与免疫阶段相同。','检查发生于 WF02 每月名单生成前，避免重复任务进入名单。'],
       suggestions:['确认 T1 与 T3 是否对应同一次接种安排。','核对 History SYN-DOG-0019-R1 是否已完成该次接种。','如确认为重复任务，请在接种任务对应业务页面按流程处理。'],
       historyInfo:{code:'SYN-DOG-0019-R1',vaccine:'狂犬疫苗',stage:'年度加强',date:'2026-10-20',status:'已接种'},
@@ -5915,29 +5915,29 @@
 
   /* ============ 接种管理：历史接种 / 待接种 ============ */
   var VACC_HISTORY = [
-    { recordCode:'SYN-CAT-0026-H001', animalCode:'SYN-CAT-0026', name:'示例猫15', vaccine:'妙三多', stage:'第一针', dose:1, date:'2025-01-12', status:'已接种', volunteer:'SYN领养人', source:'WF04接种反馈登记' },
+    { recordCode:'SYN-CAT-0026-H001', animalCode:'SYN-CAT-0026', name:'示例猫15', vaccine:'妙三多', stage:'第一针', dose:1, date:'2025-01-12', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF04接种反馈登记' },
     { recordCode:'SYN-CAT-0015-H001', animalCode:'SYN-CAT-0015', name:'示例犬15', vaccine:'卫佳捌', stage:'第一针', dose:1, date:'2025-01-16', status:'已接种', volunteer:'—', source:'WF01新建动物录入' },
     { recordCode:'SYN-CAT-0015-H002', animalCode:'SYN-CAT-0015', name:'示例犬15', vaccine:'卫佳捌', stage:'第二针', dose:2, date:'2025-02-13', status:'已接种', volunteer:'SYN志愿者甲', source:'WF04接种反馈登记' },
     { recordCode:'SYN-CAT-0014-H001', animalCode:'SYN-CAT-0014', name:'示例猫20', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2025-03-05', status:'已接种', volunteer:'SYN志愿者甲登记狂犬疫苗', source:'WF04接种反馈登记' },
     { recordCode:'SYN-DOG-0014-H001', animalCode:'SYN-DOG-0014', name:'示例猫03', vaccine:'妙三多', stage:'第三针', dose:3, date:'2025-03-10', status:'已接种', volunteer:'—', source:'Excel历史迁移' },
-    { recordCode:'SYN-CAT-0016-H001', animalCode:'SYN-CAT-0016', name:'示例猫32', vaccine:'卫佳伍', stage:'加强针', dose:3, date:'2025-04-02', status:'已接种', volunteer:'SYN领养人', source:'WF01新建动物录入' },
+    { recordCode:'SYN-CAT-0016-H001', animalCode:'SYN-CAT-0016', name:'示例猫32', vaccine:'卫佳伍', stage:'加强针', dose:3, date:'2025-04-02', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF01新建动物录入' },
     { recordCode:'SYN-DOG-0015-H001', animalCode:'SYN-DOG-0015', name:'示例猫27', vaccine:'妙三多', stage:'第一针', dose:1, date:'2025-04-11', status:'已接种', volunteer:'—', source:'Excel历史迁移' },
     { recordCode:'SYN-CAT-0017-H001', animalCode:'SYN-CAT-0017', name:'示例猫21', vaccine:'卫佳捌', stage:'第二针', dose:2, date:'2025-04-18', status:'已接种', volunteer:'SYN志愿者丙', source:'WF04接种反馈登记' },
     { recordCode:'SYN-CAT-0018-H001', animalCode:'SYN-CAT-0018', name:'示例猫24', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2025-05-02', status:'已接种', volunteer:'—', source:'Excel历史迁移' },
-    { recordCode:'SYN-DOG-0016-H001', animalCode:'SYN-DOG-0016', name:'示例犬07', vaccine:'妙三多', stage:'第三针', dose:3, date:'2025-05-12', status:'已接种', volunteer:'SYN领养人', source:'WF01新建动物录入' },
+    { recordCode:'SYN-DOG-0016-H001', animalCode:'SYN-DOG-0016', name:'示例犬07', vaccine:'妙三多', stage:'第三针', dose:3, date:'2025-05-12', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF01新建动物录入' },
     { recordCode:'SYN-CAT-0022-H001', animalCode:'SYN-CAT-0022', name:'示例猫18', vaccine:'卫佳伍', stage:'第一针', dose:1, date:'2025-05-18', status:'已接种', volunteer:'—', source:'WF04接种反馈登记' },
-    { recordCode:'SYN-CAT-0023-H001', animalCode:'SYN-CAT-0023', name:'示例猫26', vaccine:'加强针', stage:'加强针', dose:3, date:'2025-06-01', status:'已接种', volunteer:'SYN领养人', source:'Excel历史迁移' },
+    { recordCode:'SYN-CAT-0023-H001', animalCode:'SYN-CAT-0023', name:'示例猫26', vaccine:'加强针', stage:'加强针', dose:3, date:'2025-06-01', status:'已接种', volunteer:'SYN演示领养联系人', source:'Excel历史迁移' },
     { recordCode:'SYN-CAT-0024-H001', animalCode:'SYN-CAT-0024', name:'示例犬11', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2025-06-10', status:'已接种', volunteer:'SYN志愿者甲登记狂犬疫苗', source:'WF04接种反馈登记' },
     { recordCode:'SYN-CAT-0026-H002', animalCode:'SYN-CAT-0026', name:'示例猫15', vaccine:'妙三多', stage:'第二针', dose:2, date:'2025-06-15', status:'已接种', volunteer:'—', source:'WF04接种反馈登记' },
-    { recordCode:'SYN-DOG-0020-H001', animalCode:'SYN-DOG-0020', name:'示例猫33', vaccine:'卫佳捌', stage:'第三针', dose:3, date:'2025-06-21', status:'已接种', volunteer:'SYN领养人', source:'WF01新建动物录入' },
+    { recordCode:'SYN-DOG-0020-H001', animalCode:'SYN-DOG-0020', name:'示例猫33', vaccine:'卫佳捌', stage:'第三针', dose:3, date:'2025-06-21', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF01新建动物录入' },
     { recordCode:'SYN-CAT-0027-H001', animalCode:'SYN-CAT-0027', name:'示例猫28', vaccine:'妙三多', stage:'第一针', dose:1, date:'2025-07-02', status:'已接种', volunteer:'—', source:'Excel历史迁移' },
     { recordCode:'SYN-DOG-0023-H001', animalCode:'SYN-DOG-0023', name:'示例猫23', vaccine:'卫佳伍', stage:'第二针', dose:2, date:'2025-07-11', status:'已接种', volunteer:'SYN志愿者乙', source:'WF04接种反馈登记' },
     { recordCode:'SYN-DOG-0024-H001', animalCode:'SYN-DOG-0024', name:'示例猫17', vaccine:'加强针', stage:'加强针', dose:3, date:'2025-07-20', status:'已接种', volunteer:'—', source:'Excel历史迁移' },
-    { recordCode:'SYN-CAT-0028-H001', animalCode:'SYN-CAT-0028', name:'示例犬20', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2025-08-03', status:'已接种', volunteer:'SYN领养人', source:'WF04接种反馈登记' },
+    { recordCode:'SYN-CAT-0028-H001', animalCode:'SYN-CAT-0028', name:'示例犬20', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2025-08-03', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF04接种反馈登记' },
     { recordCode:'SYN-DOG-0025-H001', animalCode:'SYN-DOG-0025', name:'示例猫29', vaccine:'妙三多', stage:'第三针', dose:3, date:'2025-08-12', status:'已接种', volunteer:'—', source:'WF01新建动物录入' },
     { recordCode:'SYN-CAT-0029-H001', animalCode:'SYN-CAT-0029', name:'示例猫30', vaccine:'卫佳捌', stage:'第一针', dose:1, date:'2025-08-21', status:'已接种', volunteer:'SYN志愿者甲', source:'WF04接种反馈登记' },
     { recordCode:'SYN-DOG-0026-H001', animalCode:'SYN-DOG-0026', name:'示例猫22', vaccine:'卫佳伍', stage:'第二针', dose:2, date:'2025-09-02', status:'已接种', volunteer:'—', source:'Excel历史迁移' },
-    { recordCode:'SYN-CAT-0030-H001', animalCode:'SYN-CAT-0030', name:'示例猫10', vaccine:'妙三多', stage:'加强针', dose:3, date:'2025-09-14', status:'已接种', volunteer:'SYN领养人', source:'WF01新建动物录入' },
+    { recordCode:'SYN-CAT-0030-H001', animalCode:'SYN-CAT-0030', name:'示例猫10', vaccine:'妙三多', stage:'加强针', dose:3, date:'2025-09-14', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF01新建动物录入' },
     { recordCode:'SYN-DOG-0027-H001', animalCode:'SYN-DOG-0027', name:'示例犬19', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2025-10-05', status:'已接种', volunteer:'—', source:'WF04接种反馈登记' },
     { recordCode:'SYN-CAT-0031-H001', animalCode:'SYN-CAT-0031', name:'示例猫25', vaccine:'卫佳捌', stage:'第三针', dose:3, date:'2025-10-18', status:'已接种', volunteer:'SYN志愿者甲', source:'WF04接种反馈登记' },
     { recordCode:'SYN-DOG-0028-H001', animalCode:'SYN-DOG-0028', name:'示例猫31', vaccine:'妙三多', stage:'第一针', dose:1, date:'2025-11-02', status:'已接种', volunteer:'—', source:'Excel历史迁移' }
@@ -6198,7 +6198,7 @@
   var DETAIL_PROFILES = {
     'SYN-CAT-0026': {
       code: 'SYN-CAT-0026', name: '示例犬16', type: 'cat', sex: '母', sterilization: '已绝育',
-      manage: '继续管理', eligibility: '可接种', location: '小院 A 区', locationStatus: '观察中',
+      manage: '继续管理', eligibility: '可接种', location: '演示小院A区', locationStatus: '观察中',
       currentStage: '狂犬疫苗已完成', nextVaccine: '加强针', nextDate: '2026-11-23', overdue: true,
       annualBoost: '每年 1 次', nextBoost: '下次加强 2026-11',
       note: '性格亲人，可抚摸，接种时需两人固定',
@@ -6218,11 +6218,11 @@
     'SYN-CAT-0026': [
       { recordCode:'SYN-CAT-0026-H008', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2026-11-23', status:'已接种', volunteer:'SYN志愿者甲登记狂犬疫苗', source:'WF04接种反馈登记' },
       { recordCode:'SYN-CAT-0026-H007', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'妙三多', stage:'第三针', dose:3, date:'2026-08-12', status:'已接种', volunteer:'—', source:'Excel历史迁移' },
-      { recordCode:'SYN-CAT-0026-H006', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'妙三多', stage:'第二针', dose:2, date:'2026-05-12', status:'已接种', volunteer:'SYN领养人', source:'WF04接种反馈登记' },
+      { recordCode:'SYN-CAT-0026-H006', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'妙三多', stage:'第二针', dose:2, date:'2026-05-12', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF04接种反馈登记' },
       { recordCode:'SYN-CAT-0026-H005', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'妙三多', stage:'第一针', dose:1, date:'2026-04-12', status:'已接种', volunteer:'—', source:'WF01新建动物录入' },
       { recordCode:'SYN-CAT-0026-H004', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'英特威4', stage:'加强针', dose:3, date:'2025-11-23', status:'已接种', volunteer:'SYN志愿者甲', source:'Excel历史迁移' },
       { recordCode:'SYN-CAT-0026-H003', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'狂犬疫苗', stage:'狂犬疫苗', dose:1, date:'2025-08-12', status:'已接种', volunteer:'SYN志愿者甲登记狂犬疫苗', source:'WF04接种反馈登记' },
-      { recordCode:'SYN-CAT-0026-H002', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'妙三多', stage:'第三针', dose:3, date:'2025-05-12', status:'已接种', volunteer:'SYN领养人', source:'WF04接种反馈登记' },
+      { recordCode:'SYN-CAT-0026-H002', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'妙三多', stage:'第三针', dose:3, date:'2025-05-12', status:'已接种', volunteer:'SYN演示领养联系人', source:'WF04接种反馈登记' },
       { recordCode:'SYN-CAT-0026-H001', animalCode:'SYN-CAT-0026', name:'示例犬16', vaccine:'妙三多', stage:'第一针', dose:1, date:'2025-04-12', status:'已接种', volunteer:'—', source:'WF01新建动物录入' }
     ]
   };
@@ -6240,7 +6240,7 @@
     var month = sourceAnimal ? sourceAnimal.month : (pendingRecord ? pendingRecord.planMonth : '—');
     DETAIL_PROFILES[code] = {
       code: code, name: sourceName, type: type, sex: '—', sterilization: '—',
-      manage: manageValue, eligibility: eligibility, location: '小院 A 区',
+      manage: manageValue, eligibility: eligibility, location: '演示小院A区',
       locationStatus: sourceAnimal ? sourceAnimal.manage : '待核实',
       currentStage: currentStage, nextVaccine: eligibility === '不接种' ? '—' : '加强针',
       nextDate: '—', overdue: false, annualBoost: eligibility === '不接种' ? '—' : '每年 1 次',
@@ -6773,7 +6773,7 @@
         '<div class="af-record-field"><label for="afRecStage' + id + '">阶段<span class="af-required"></span></label><select class="af-control" id="afRecStage' + id + '" data-record-field="stage" aria-required="true"><option value="">请选择</option><option>第一针</option><option>第二针</option><option>第三针</option><option>狂犬疫苗</option><option>年度加强</option></select><span class="af-record-error" id="afRecStage' + id + 'Error" data-record-error="stage"></span></div>' +
         '<div class="af-record-field"><label for="afRecDose' + id + '">剂次<span class="af-required"></span></label><input class="af-control" id="afRecDose' + id + '" data-record-field="dose" type="number" min="1" max="3" step="1" value="1" aria-required="true"><span class="af-record-error" id="afRecDose' + id + 'Error" data-record-error="dose"></span></div>' +
         '<div class="af-record-field"><label for="afRecDate' + id + '">接种日期<span class="af-required"></span></label><input class="af-control" id="afRecDate' + id + '" data-record-field="date" type="date" aria-required="true"><span class="af-record-error" id="afRecDate' + id + 'Error" data-record-error="date"></span></div>' +
-        '<div class="af-record-field"><label for="afRecVolunteer' + id + '">执行人</label><input class="af-control" id="afRecVolunteer' + id + '" data-record-field="volunteer" type="text" placeholder="志愿者 / SYN领养人"><span class="af-record-error" id="afRecVolunteer' + id + 'Error" data-record-error="volunteer"></span></div>' +
+        '<div class="af-record-field"><label for="afRecVolunteer' + id + '">执行人</label><input class="af-control" id="afRecVolunteer' + id + '" data-record-field="volunteer" type="text" placeholder="志愿者 / SYN演示领养联系人"><span class="af-record-error" id="afRecVolunteer' + id + 'Error" data-record-error="volunteer"></span></div>' +
         '<button class="af-record-delete" type="button" data-delete-record="' + id + '" aria-label="删除这条新增接种记录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button>' +
       '</div>';
     }).join('');
